@@ -49,6 +49,18 @@ export const ITEM_RATES = {
   videoEdit: { title: "Video edit / reel", from: 4000 },
 } as const;
 
+/** Monthly social media plans (LKR a month, fixed): posts designed in the
+ *  client's look, with captions and a posting schedule, in feed and story
+ *  sizes. The same names and figures as the website's Pricing section. */
+export const SOCIAL_PLANS = {
+  posts: { title: "Social media, monthly", monthly: 15000, includes: "8 posts a month" },
+  postsAndReels: { title: "Social media and reels, monthly", monthly: 30000, includes: "12 posts and 4 short reels a month" },
+} as const;
+
+/** How the social media plans are billed and what they leave out. */
+export const SOCIAL_PLAN_TERMS =
+  "The client approves each month's posts first. Paid at the start of each month; paid advertising (boosting) is extra.";
+
 /** Monthly care and hosting for studio clients has no standard price: it is
  *  sized per client and quoted with the project. */
 export const CARE_PLAN =
@@ -192,4 +204,5 @@ export const PRICING_REFERENCE = `FIXED PRICING MODEL (use these exact figures, 
 - Payment split: 30% on design approval (development begins), 70% on delivery before final handover. No upfront signing payment.
 - Design, brand and video (starting prices, quoted above these for larger jobs): ${Object.values(DESIGN_RATES).map((r) => `${r.title} from ${fmtLKR(r.from)}${r.unit ? ` ${r.unit}` : ""}`).join("; ")}.
 - Single items (starting prices): ${Object.values(ITEM_RATES).map((r) => `${r.title} from ${fmtLKR(r.from)}`).join("; ")}.
-- ${CARE_PLAN} Do not state a monthly figure.`;
+- Monthly social media plans (fixed prices, with captions and a posting schedule): ${Object.values(SOCIAL_PLANS).map((p) => `${p.title}, ${p.includes}: ${fmtLKR(p.monthly)} a month`).join("; ")}. ${SOCIAL_PLAN_TERMS}
+- ${CARE_PLAN} Do not state a monthly figure for care and hosting.`;
